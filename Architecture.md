@@ -192,7 +192,7 @@ The Ejection Module (`EjectionModuleItem`) ejects items from the machine to the 
    - For each DISPENSE slot: delegates to vanilla `DispenseItemBehavior` via reflection. If a CATCH slot is configured, captures any newly spawned `ItemEntity` objects and inserts them into the catch slot. Entities are always discarded from the world after capture attempt - CATCH mode suppresses all item drops.
    - For each DROP slot: if a CATCH slot is configured and can accept the item, routes it directly; otherwise spawns an `ItemEntity` at the machine's face.
 
-**Entity capture mechanism:** Before calling vanilla dispense, the module records all pre-existing `ItemEntity` objects in a 4�-4�-4 AABB around the machine. After the dispense call, it scans again and captures only entities that didn't exist before. This prevents capturing unrelated item entities already near the machine.
+**Entity capture mechanism:** Before calling vanilla dispense, the module records all pre-existing `ItemEntity` objects in a 4x4x4 AABB around the machine. After the dispense call, it scans again and captures only entities that didn't exist before. This prevents capturing unrelated item entities already near the machine.
 
 **Overflow voiding:** If the catch slot is full or contains a different item type, the caught item is lost rather than persisting as an entity drop. This is intentional: CATCH mode is opt-in, and the player is responsible for managing the catch slot. DROP mode without CATCH provides a safe fallback where items drop as entities in the world.
 
