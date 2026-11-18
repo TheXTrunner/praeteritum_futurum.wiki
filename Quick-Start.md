@@ -14,9 +14,13 @@ A simple smelting setup with four modules:
 
 Craft a Machine Framework block. This is the core block of the mod where you place modules to build custom machines.
 
+![Machine Framework block](images/quickstart-framework-block.png)
+
 ## Step 2: Place the Machine Framework
 
 Place the Machine Framework block on the ground. Right-click to open the interface. You'll see a 27-slot grid shaped like a chest inventory (9 columns across, 3 rows down).
+
+![Machine Framework placed](images/quickstart-framework-placed.png)
 
 ## Step 3: Place the Modules
 
@@ -33,9 +37,13 @@ Place them in the grid. A simple layout could look like this:
 
 Put the third Inventory Module somewhere adjacent to the Smelting Module for fuel.
 
+![Modules placed in grid](images/quickstart-modules-placed.png)
+
 ## Step 4: Open the Machine UI
 
 Right-click the Machine Framework normally (without the Yool wrench) to open its UI. You'll see the modules you placed in the grid.
+
+![Machine UI open](images/quickstart-machine-ui.png)
 
 ## Step 5: Configure the Smelting Module
 
@@ -47,6 +55,8 @@ Left-click on the Smelting Module in the UI to configure it. You'll see directio
 
 Each direction button cycles through modes when you left-click: DISABLED, INPUT, FUEL, OUTPUT. Shift-click to cycle back.
 
+![Smelting Module configured](images/quickstart-module-configured.png)
+
 ## Step 6: Load Items and Fuel
 
 - Open the input Inventory Module and place raw ores (like iron ore) in it
@@ -56,6 +66,8 @@ Each direction button cycles through modes when you left-click: DISABLED, INPUT,
 ## Step 7: Run the Machine
 
 Once everything is configured and loaded, the Smelting Module will automatically start processing. You should see a progress bar showing the smelting progress. When complete, smelted items will appear in the output Inventory Module.
+
+![Machine running with progress bar](images/quickstart-machine-running.png)
 
 ## Understanding the Basics
 
