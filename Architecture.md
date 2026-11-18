@@ -95,12 +95,12 @@ Modules can render custom UI overlays directly on the machine configuration scre
 - **`hidesSlotItemInMachineScreen()`** - returns `false` by default. When `true`, `MachineInfoScreen` hides the slot item so the module's overlay fully covers the slot without the item showing through (e.g., Jukebox Module hides the disc so the progress bar overlay is visible).
 
 **UI drawing helpers:** To avoid duplicating rendering code, `BaseModuleItem` and `ProcessingModuleItem` provide protected helpers:
-- **`drawCloseButton()`** - standard 16�-16 close button with raised border (in `BaseModuleItem`). Position is controlled by the `slotX`/`slotY` parameters passed - most modules use the standard top-left position, but IO Module passes offset coordinates to place it below the center slot.
+- **`drawCloseButton()`** - standard 16*16 close button with raised border (in `BaseModuleItem`). Position is controlled by the `slotX`/`slotY` parameters passed - most modules use the standard top-left position, but IO Module passes offset coordinates to place it 2 slots to the left of the center slot.
 - **`drawDarkHatchLid()`** - dark gray panel for unused center slots (in `BaseModuleItem`).
 - **`drawDirectionButtons()`** - draws all 4 direction buttons with border awareness (in `ProcessingModuleItem`).
 - **`drawProcessingButton()` / `drawProcessingButtonWithCheck()`** - single direction button rendering (in `ProcessingModuleItem`).
 
-**Click detection helpers:** `BaseModuleItem` provides `getClickedDirection()` (border-aware direction button hit detection) and `isInsideButton()` (static 16�-16 button hit test).
+**Click detection helpers:** `BaseModuleItem` provides `getClickedDirection()` (border-aware direction button hit detection) and `isInsideButton()` (static 16*16 button hit test).
 
 **Example:** The Jukebox Module uses `opensInlineOverlay()`, `isInsideOverlay()` for direction buttons and close button, `usesCenterSlot()` returning `true` for its real disc slot, `allowsCenterSlotInteraction()` for disc pickup, and calls `drawCloseButton()` in its overlay.
 
@@ -172,7 +172,7 @@ Modules sometimes need to persist objects across ticks (e.g., song players, time
 
 The Brewing Module (`BrewingModuleItem`) brews potions in-place using Blaze Powder as fuel. It uses 3 potion slots and 1 ingredient slot, with potions transforming in their input slots (no output slots needed).
 
-- **Fuel detection regardless of config** - Blaze Powder is auto-detected from the ingredient slot and consumed as fuel even if no potion slots are configured. This allows the module to fuel up with minimal setup (only ingredient slot needed). The fuel check runs before the "need 3 potion slots" validation, so the module can load fuel independently of brewing operations.
+- **Fuel detection** - Blaze Powder is auto-detected from the ingredient slot and consumed as fuel even if no potion slots are configured. This allows the module to fuel up with minimal setup (only the ingredient slot needs to be configured). The fuel check runs before the "need 3 potion slots" validation, so the module can load fuel independently of brewing operations.
 - **Blaze Powder dual purpose** - when fuel is depleted, Blaze Powder in the ingredient slot is consumed as fuel (20 batches per powder). When fuel is already active, Blaze Powder is treated as a brewing ingredient (for Strength potions). This allows Blaze Powder to serve both roles without conflict.
 - **In-place brewing** - potions transform in their input slots, so no output slots are needed. This fits within the 4-adjacent-slot limit (3 potions + 1 ingredient).
 - **Batch brewing** - all 3 potions brew simultaneously in one batch. The ingredient is consumed once per batch, and fuel decrements by 1 per batch.
