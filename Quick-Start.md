@@ -45,7 +45,7 @@ Left-click on the Smelting Module in the UI to configure it. You'll see directio
 - Set another direction to **FUEL** pointing at the Inventory Module that holds fuel
 - Set the third direction to **OUTPUT** pointing at the Inventory Module that will collect smelted items
 
-Each direction button cycles through modes when you left-click: DISABLED, INPUT, FUEL, OUTPUT.
+Each direction button cycles through modes when you left-click: DISABLED, INPUT, FUEL, OUTPUT. Shift-click to cycle back.
 
 ## Step 6: Load Items and Fuel
 
