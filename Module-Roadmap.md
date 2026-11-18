@@ -4,7 +4,7 @@ Modules planned for future implementation, organized by type. The Redstone Modul
 
 ## Implemented on Dev (New Engine System)
 
-These modules are implemented on the dev branch and introduce a fundamentally new engine system: the Redstone Module's programmable circuit system. Block Manipulator and Piston are part of this same engine overhaul. Work on this system is paused temporarily but ongoing.
+These modules are being developed and introduce a new engine system based on programmable redstone circuits. Work is ongoing.
 
 ### Block Manipulator Module
 
@@ -25,7 +25,7 @@ These modules are implemented on the dev branch and introduce a fundamentally ne
 **Summary:** A programmable logic circuit with a 6x9 (54-slot) circuit editor for custom redstone logic. This is the foundation for many future modules.
 
 **Implemented mechanics:**
-- `RedstoneCircuit` and `RedstoneComponent` API classes for custom circuit-based modules
+- Programmable circuit editor for custom redstone logic
 - Signal propagation, rotation, and wall attachment support
 - Custom config screen for circuit editing
 

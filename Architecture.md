@@ -31,7 +31,7 @@ The central classes to start reading are `MachineFrameworkBlockEntity`, `BaseMod
 
 The mod uses two distinct direction systems that must not be confused:
 
-- **`GridDirection`** - navigates the machine's internal 3*9 grid of slots. It has four values: `UP` (row above), `DOWN` (row below), `LEFT` (slot to the left), `RIGHT` (slot to the right). All direction-button overlays (U/D/L/R), NBT config maps, and adjacent-module detection use `GridDirection`. It lives in `block/GridDirection.java`.
+- **`GridDirection`** - navigates the machine's internal 3x9 grid of slots. It has four values: `UP` (row above), `DOWN` (row below), `LEFT` (slot to the left), `RIGHT` (slot to the right). All direction-button overlays (U/D/L/R), NBT config maps, and adjacent-module detection use `GridDirection`. It lives in `block/GridDirection.java`.
 
 - **`Direction` (Minecraft)** - represents world-facing block directions (`NORTH`, `SOUTH`, `WEST`, `EAST`, `UP`, `DOWN`). Only the IO module uses these, via `RelativeSide`, to determine which real-world block faces interact with the world.
 
@@ -95,12 +95,12 @@ Modules can render custom UI overlays directly on the machine configuration scre
 - **`hidesSlotItemInMachineScreen()`** - returns `false` by default. When `true`, `MachineInfoScreen` hides the slot item so the module's overlay fully covers the slot without the item showing through (e.g., Jukebox Module hides the disc so the progress bar overlay is visible).
 
 **UI drawing helpers:** To avoid duplicating rendering code, `BaseModuleItem` and `ProcessingModuleItem` provide protected helpers:
-- **`drawCloseButton()`** - standard 16*16 close button with raised border (in `BaseModuleItem`). Position is controlled by the `slotX`/`slotY` parameters passed - most modules use the standard top-left position, but IO Module passes offset coordinates to place it 2 slots to the left of the center slot.
+- **`drawCloseButton()`** - standard 16x16 close button with raised border (in `BaseModuleItem`). Position is controlled by the `slotX`/`slotY` parameters passed - most modules use the standard top-left position, but IO Module passes offset coordinates to place it 2 slots to the left of the center slot.
 - **`drawDarkHatchLid()`** - dark gray panel for unused center slots (in `BaseModuleItem`).
 - **`drawDirectionButtons()`** - draws all 4 direction buttons with border awareness (in `ProcessingModuleItem`).
 - **`drawProcessingButton()` / `drawProcessingButtonWithCheck()`** - single direction button rendering (in `ProcessingModuleItem`).
 
-**Click detection helpers:** `BaseModuleItem` provides `getClickedDirection()` (border-aware direction button hit detection) and `isInsideButton()` (static 16*16 button hit test).
+**Click detection helpers:** `BaseModuleItem` provides `getClickedDirection()` (border-aware direction button hit detection) and `isInsideButton()` (static 16x16 button hit test).
 
 **Example:** The Jukebox Module uses `opensInlineOverlay()`, `isInsideOverlay()` for direction buttons and close button, `usesCenterSlot()` returning `true` for its real disc slot, `allowsCenterSlotInteraction()` for disc pickup, and calls `drawCloseButton()` in its overlay.
 
