@@ -20,7 +20,7 @@ Place the Machine Framework block on the ground. Right-click to open the interfa
 
 ## Step 3: Place the Modules
 
-Interact with the machine to place modules in the grid slots. For this setup, you'll need:
+Right-click the Machine Framework with the **Yool wrench** to place modules in the grid slots. For this setup, you'll need:
 - **3x Inventory Modules** - for storing items and fuel
 - **1x Smelting Module** - for smelting
 
@@ -33,23 +33,27 @@ Place them in the grid. A simple layout could look like this:
 
 Put the third Inventory Module somewhere adjacent to the Smelting Module for fuel.
 
-## Step 4: Configure the Smelting Module
+## Step 4: Open the Machine UI
 
-Right-click on the Smelting Module to configure it. You'll see direction buttons that let you tell the module where to get its input, fuel, and where to send its output.
+Right-click the Machine Framework normally (without the Yool wrench) to open its UI. You'll see the modules you placed in the grid.
+
+## Step 5: Configure the Smelting Module
+
+Left-click on the Smelting Module in the UI to configure it. You'll see direction buttons that let you tell the module where to get its input, fuel, and where to send its output.
 
 - Set one direction to **INPUT** pointing at the Inventory Module that holds raw ores
 - Set another direction to **FUEL** pointing at the Inventory Module that holds fuel
 - Set the third direction to **OUTPUT** pointing at the Inventory Module that will collect smelted items
 
-Each direction button cycles through modes when you right-click: DISABLED, INPUT, FUEL, OUTPUT.
+Each direction button cycles through modes when you left-click: DISABLED, INPUT, FUEL, OUTPUT.
 
-## Step 5: Load Items and Fuel
+## Step 6: Load Items and Fuel
 
 - Open the input Inventory Module and place raw ores (like iron ore) in it
 - Open the fuel Inventory Module and place coal or other fuel in it
 - The output Inventory Module should be empty to collect results
 
-## Step 6: Run the Machine
+## Step 7: Run the Machine
 
 Once everything is configured and loaded, the Smelting Module will automatically start processing. You should see a progress bar showing the smelting progress. When complete, smelted items will appear in the output Inventory Module.
 
@@ -57,7 +61,7 @@ Once everything is configured and loaded, the Smelting Module will automatically
 
 ### How Modules Communicate
 
-Modules need to know which slots to use for their work. Right-clicking a processing module lets you configure direction buttons:
+Modules need to know which slots to use for their work. Left-clicking a processing module in the UI lets you configure direction buttons:
 - **INPUT** - pull items from this slot
 - **OUTPUT** - send items to this slot
 - **FUEL** - pull fuel from this slot
