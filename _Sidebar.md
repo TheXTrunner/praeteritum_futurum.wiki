@@ -3,6 +3,7 @@
 ## Players
 - [[Home]]
 - [[Getting-Started]]
+- [[Quick-Start]] - Set up your first machine
 - [[Modules]]
 
 ## Developers

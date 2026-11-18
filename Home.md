@@ -6,11 +6,12 @@ A modular machine and logistics mod for Minecraft on NeoForge. Build custom auto
 
 ### New Players
 - [[Getting-Started]] - Install and learn the basics
+- [[Quick-Start]] - Set up your first machine step by step
 - [[Modules]] - See all available modules and what they do
 
 ### Mod Developers
 - [[Architecture]] - Code structure and runtime flow
-- [[Module-API-Guide]] - Create custom modules for your own mod
+- [[Module-API-Guide]] - Full API reference
 - [[Module-Roadmap]] - Planned modules and future features
 
 ### Contributors
