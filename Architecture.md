@@ -1,6 +1,6 @@
 # Praeteritum Futurum Architecture
 
-This is a code-oriented map of the mod for contributors and module authors. It describes the current implementation, rather than a design proposal. For setup and build commands, see [[Contributing]]; for the public extension workflow, see the [[Module-API-Guide]].
+This is a code-oriented map of the mod for contributors and module authors. It describes the current implementation, rather than a design proposal. For setup and build commands, see [[Contributing]]; for the public extension workflow, see the [[Module API Guide]].
 
 ## Platform and Entry Points
 
@@ -31,7 +31,7 @@ The central classes to start reading are `MachineFrameworkBlockEntity`, `BaseMod
 
 The mod uses two distinct direction systems that must not be confused:
 
-- **`GridDirection`** - navigates the machine's internal 3?-9 grid of slots. It has four values: `UP` (row above), `DOWN` (row below), `LEFT` (slot to the left), `RIGHT` (slot to the right). All direction-button overlays (U/D/L/R), NBT config maps, and adjacent-module detection use `GridDirection`. It lives in `block/GridDirection.java`.
+- **`GridDirection`** - navigates the machine's internal 3*9 grid of slots. It has four values: `UP` (row above), `DOWN` (row below), `LEFT` (slot to the left), `RIGHT` (slot to the right). All direction-button overlays (U/D/L/R), NBT config maps, and adjacent-module detection use `GridDirection`. It lives in `block/GridDirection.java`.
 
 - **`Direction` (Minecraft)** - represents world-facing block directions (`NORTH`, `SOUTH`, `WEST`, `EAST`, `UP`, `DOWN`). Only the IO module uses these, via `RelativeSide`, to determine which real-world block faces interact with the world.
 
@@ -95,12 +95,12 @@ Modules can render custom UI overlays directly on the machine configuration scre
 - **`hidesSlotItemInMachineScreen()`** - returns `false` by default. When `true`, `MachineInfoScreen` hides the slot item so the module's overlay fully covers the slot without the item showing through (e.g., Jukebox Module hides the disc so the progress bar overlay is visible).
 
 **UI drawing helpers:** To avoid duplicating rendering code, `BaseModuleItem` and `ProcessingModuleItem` provide protected helpers:
-- **`drawCloseButton()`** - standard 16?-16 close button with raised border (in `BaseModuleItem`). Position is controlled by the `slotX`/`slotY` parameters passed - most modules use the standard top-left position, but IO Module passes offset coordinates to place it below the center slot.
+- **`drawCloseButton()`** - standard 16�-16 close button with raised border (in `BaseModuleItem`). Position is controlled by the `slotX`/`slotY` parameters passed - most modules use the standard top-left position, but IO Module passes offset coordinates to place it below the center slot.
 - **`drawDarkHatchLid()`** - dark gray panel for unused center slots (in `BaseModuleItem`).
 - **`drawDirectionButtons()`** - draws all 4 direction buttons with border awareness (in `ProcessingModuleItem`).
 - **`drawProcessingButton()` / `drawProcessingButtonWithCheck()`** - single direction button rendering (in `ProcessingModuleItem`).
 
-**Click detection helpers:** `BaseModuleItem` provides `getClickedDirection()` (border-aware direction button hit detection) and `isInsideButton()` (static 16?-16 button hit test).
+**Click detection helpers:** `BaseModuleItem` provides `getClickedDirection()` (border-aware direction button hit detection) and `isInsideButton()` (static 16�-16 button hit test).
 
 **Example:** The Jukebox Module uses `opensInlineOverlay()`, `isInsideOverlay()` for direction buttons and close button, `usesCenterSlot()` returning `true` for its real disc slot, `allowsCenterSlotInteraction()` for disc pickup, and calls `drawCloseButton()` in its overlay.
 
@@ -149,8 +149,8 @@ Override `mayPickupModule()` to return `false` while the module is busy (e.g., p
 The Jukebox Module (`JukeboxModuleItem`) is a playlist manager that plays music discs with sound and the vanilla song title subtitle. It uses a single disc slot that physically holds the disc item, and a configured IO module to build a playlist from connected external inventories.
 
 - **Disc slot** - the module's inventory slot holds one music disc. Placing a disc starts playback; removing it stops the music and the playlist advances to the next disc. The slot rejects non-music-disc items, acting as if it has a built-in Filter module. The player can interact with this slot via the config overlay's center slot.
-- **Configuration** - one direction button points to THE IO module. Clicking that button cycles the mode: DISABLED ? QUEUE ? SHUFFLE. Changing the mode resets the playlist position to 0.
-- **Playlist building** - when auto-play is enabled (QUEUE or SHUFFLE), the module reads the configured IO module's OPEN faces, then builds a single ordered playlist from all connected external inventories. Playlist order: face order (UP ? FRONT ? BACK ? LEFT ? RIGHT ? DOWN) ? slot index (0?1?2...). All slots are included (even empty ones) so the order is stable.
+- **Configuration** - one direction button points to THE IO module. Clicking that button cycles the mode: DISABLED → QUEUE → SHUFFLE. Changing the mode resets the playlist position to 0.
+- **Playlist building** - when autoplay is enabled (QUEUE or SHUFFLE), the module reads the configured IO module's OPEN faces, then builds a single ordered playlist from all connected external inventories. Playlist order: face order (UP → FRONT → BACK → LEFT → RIGHT → DOWN) → slot index (0→1→2...). All slots are included (even empty ones) so the order is stable.
 - **Queue mode** - plays discs in strict playlist order, looping back to position 0 when finished.
 - **Shuffle mode** - searches the playlist in random order when looking for the next disc, but advances sequentially through the shuffled order. Reshuffles when the playlist loops.
 - **Disc lifecycle** - the module extracts the disc from the external chest, holds it in its slot while playing with sound and subtitle via `JukeboxSongPlayer`, then returns it after playback completes. Return priority: (1) original slot, (2) any slot in the same inventory, (3) any slot in any other inventory with an OPEN face. If all inventories are full, the module stays idle with the disc in its slot until space opens or the player removes it.
@@ -192,7 +192,7 @@ The Ejection Module (`EjectionModuleItem`) ejects items from the machine to the 
    - For each DISPENSE slot: delegates to vanilla `DispenseItemBehavior` via reflection. If a CATCH slot is configured, captures any newly spawned `ItemEntity` objects and inserts them into the catch slot. Entities are always discarded from the world after capture attempt - CATCH mode suppresses all item drops.
    - For each DROP slot: if a CATCH slot is configured and can accept the item, routes it directly; otherwise spawns an `ItemEntity` at the machine's face.
 
-**Entity capture mechanism:** Before calling vanilla dispense, the module records all pre-existing `ItemEntity` objects in a 4?-4?-4 AABB around the machine. After the dispense call, it scans again and captures only entities that didn't exist before. This prevents capturing unrelated item entities already near the machine.
+**Entity capture mechanism:** Before calling vanilla dispense, the module records all pre-existing `ItemEntity` objects in a 4�-4�-4 AABB around the machine. After the dispense call, it scans again and captures only entities that didn't exist before. This prevents capturing unrelated item entities already near the machine.
 
 **Overflow voiding:** If the catch slot is full or contains a different item type, the caught item is lost rather than persisting as an entity drop. This is intentional: CATCH mode is opt-in, and the player is responsible for managing the catch slot. DROP mode without CATCH provides a safe fallback where items drop as entities in the world.
 

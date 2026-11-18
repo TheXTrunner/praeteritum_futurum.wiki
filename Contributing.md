@@ -57,7 +57,7 @@ The mod uses a modular API for extensibility:
 - `IModuleMenuProvider`: for modules that provide container menus
 - `ICustomScreenProvider`: for modules with custom GUI screens
 
-See the [[Module-API-Guide]] and existing implementations (`IoModuleItem`, `ProcessingModuleItem`, `FilterModuleItem`) for examples.
+See the [[Module API Guide]] and existing implementations (`IoModuleItem`, `ProcessingModuleItem`, `FilterModuleItem`) for examples.
 
 ## Reporting Issues
 - Use the [GitHub Issues](https://github.com/TheXTrunner/praeteritum_futurum/issues) tracker for bugs and feature requests

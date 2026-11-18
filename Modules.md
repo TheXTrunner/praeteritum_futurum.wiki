@@ -17,7 +17,6 @@ Modules that transform items over time.
 | **Cartography Module** | Use cartography table recipes |
 | **Anvil Module** | Use anvil recipes |
 | **Brewing Module** | Use brewing stand recipes |
-| **Jukebox Module** | Play music discs with playlist support (queue and shuffle modes) |
 
 ## Logistics Modules
 
@@ -28,6 +27,12 @@ Modules that manage item flow, filtering, and storage.
 | **Inventory Module** | Internal item storage within the framework |
 | **IO Module** | Directional input/output routing for adjacent slots |
 | **Filter Module** | Whitelist/blacklist item filtering with ghost item containers |
+
+## Special Modules
+
+| Module | Description |
+|--------|-------------|
+| **Jukebox Module** | Play music discs with playlist support (queue and shuffle modes) |
 | **Ejection Module** | Eject items with dispenser or dropper behavior |
 
 ## How Modules Work
@@ -47,6 +52,6 @@ Copy configurations across machines:
 
 ## For Mod Developers
 
-Want to create custom modules for your own mod? See the [[Module-API-Guide]] for detailed instructions.
+Want to create custom modules for your own mod? See the [[Module API Guide]] for detailed instructions.
 
-Check the [[Module-Roadmap]] for planned modules.
+Check the [[Module Roadmap]] for planned modules.
