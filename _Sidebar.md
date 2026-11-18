@@ -1,14 +1,14 @@
-## Navigation
+﻿## Navigation
 
 ## Players
 - [[Home]]
-- [[Getting Started]]
+- [[Getting-Started]]
 - [[Modules]]
 
 ## Developers
 - [[Architecture]]
-- [[Module API Guide]]
-- [[Module Roadmap]]
+- [[Module-API-Guide]]
+- [[Module-Roadmap]]
 - [[Contributing]]
 
 ## Links

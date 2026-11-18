@@ -1,4 +1,4 @@
-# Modules
+﻿# Modules
 
 All modules that can be placed in the Machine Framework's 27-slot grid.
 
@@ -52,6 +52,6 @@ Copy configurations across machines:
 
 ## For Mod Developers
 
-Want to create custom modules for your own mod? See the [[Module API Guide]] for detailed instructions.
+Want to create custom modules for your own mod? See the [[Module-API-Guide]] for detailed instructions.
 
-Check the [[Module Roadmap]] for planned modules.
+Check the [[Module-Roadmap]] for planned modules.

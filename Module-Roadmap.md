@@ -1,4 +1,4 @@
-# Module Roadmap
+﻿# Module Roadmap
 
 Modules planned for future implementation, organized by type. The Redstone Module (dev) introduces a circuit system that many future modules will hook into.
 
@@ -22,7 +22,7 @@ These modules are implemented on the dev branch and introduce a fundamentally ne
 
 ### Redstone Module
 
-**Summary:** A programmable logic circuit with a 6×9 (54-slot) circuit editor for custom redstone logic. This is the foundation for many future modules.
+**Summary:** A programmable logic circuit with a 6�-9 (54-slot) circuit editor for custom redstone logic. This is the foundation for many future modules.
 
 **Implemented mechanics:**
 - `RedstoneCircuit` and `RedstoneComponent` API classes for custom circuit-based modules
