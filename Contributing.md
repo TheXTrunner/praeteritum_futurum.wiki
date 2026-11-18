@@ -1,4 +1,4 @@
-﻿# Contributing to Praeteritum Futurum
+# Contributing to Praeteritum Futurum
 
 Thank you for your interest in contributing! This mod is developed with AI assistance (Google's Gemini and JetBrains' Junie), and contributions from the community are welcome.
 

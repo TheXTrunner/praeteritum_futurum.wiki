@@ -1,4 +1,4 @@
-﻿# Modules
+# Modules
 
 All modules that can be placed in the Machine Framework's 27-slot grid.
 

@@ -1,4 +1,4 @@
-﻿# Welcome to Praeteritum Futurum
+# Welcome to Praeteritum Futurum
 
 A modular machine and logistics mod for Minecraft on NeoForge. Build custom automation pipelines by configuring a single Machine Framework block with interchangeable modules. No need for dozens of specialized machines.
 
