@@ -231,7 +231,7 @@ Configurable modules that use direction-based configuration (U/D/L/R buttons) ca
 
 The mod uses two distinct direction systems:
 
-- **`GridDirection`** - navigates the machine's 3?-9 grid. Values: `UP`, `DOWN`, `LEFT`, `RIGHT`. All direction-button overlays, NBT config maps, and adjacent-module detection use `GridDirection`.
+- **`GridDirection`** - navigates the machine's 3x9 grid. Values: `UP`, `DOWN`, `LEFT`, `RIGHT`. All direction-button overlays, NBT config maps, and adjacent-module detection use `GridDirection`.
 - **`Direction` (Minecraft)** - world-facing block directions (`NORTH`, `SOUTH`, `WEST`, `EAST`, `UP`, `DOWN`). Only the IO module uses these via `RelativeSide`.
 
 Using `GridDirection` prevents bugs where `Direction.Plane.HORIZONTAL` (which includes `NORTH`/`SOUTH`) is mistakenly used for grid-adjacent slot lookup.
@@ -639,13 +639,13 @@ public static final DeferredItem<MyProcessingModule> MY_MODULE =
 ## 9. Textures
 
 ### Item Texture
-Place a 16?-16 PNG at:
+Place a 16x16 PNG at:
 ```
 assets/<your_mod_id>/textures/item/my_module.png
 ```
 
 ### Overlay Texture
-Place a 16?-16 PNG at:
+Place a 16x16 PNG at:
 ```
 assets/<your_mod_id>/textures/gui/container/my_module_overlay.png
 ```
@@ -1044,7 +1044,7 @@ The center slot (the module slot itself) can serve different purposes depending 
 
 | Helper | Class | Description |
 |--------|-------|-------------|
-| `drawCloseButton(graphics, font, slotX, slotY)` | `BaseModuleItem` | Draws the standard 16?-16 close (X) button with raised border - position is controlled by the `slotX`/`slotY` parameters passed |
+| `drawCloseButton(graphics, font, slotX, slotY)` | `BaseModuleItem` | Draws the standard 16x16 close (X) button with raised border - position is controlled by the `slotX`/`slotY` parameters passed |
 | `drawDarkHatchLid(graphics, slotX, slotY)` | `BaseModuleItem` | Draws a dark gray panel over the center slot to indicate it has no function |
 | `drawDirectionButtons(graphics, font, slotX, slotY, blockEntity, modes)` | `ProcessingModuleItem` | Draws the 4 direction buttons (U/D/L/R) around a module slot, with border awareness |
 | `drawProcessingButton(graphics, font, x, y, mode)` | `ProcessingModuleItem` | Draws a single direction button with the mode's color and label |
@@ -1075,7 +1075,7 @@ public void renderCustomOverlay(GuiGraphics graphics, int slotX, int slotY, Item
 | Helper | Class | Description |
 |--------|-------|-------------|
 | `getClickedDirection(slotX, slotY, mx, my, slotIndex)` | `BaseModuleItem` | Determines which direction button (U/D/L/R) was clicked, with border awareness. Returns `null` if no button was clicked. |
-| `isInsideButton(mx, my, x, y)` | `BaseModuleItem` (static) | Checks if the mouse is inside a 16?-16 button centered at `(x, y)`. |
+| `isInsideButton(mx, my, x, y)` | `BaseModuleItem` (static) | Checks if the mouse is inside a 16x16 button centered at `(x, y)`. |
 | `isShiftHeld()` | `BaseModuleItem` | Returns whether the player is holding shift during a GUI interaction. Wraps `Screen.hasShiftDown()` for reliable shift detection. |
 
 ### Slot Hiding
