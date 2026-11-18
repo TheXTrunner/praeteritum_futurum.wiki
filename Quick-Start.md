@@ -4,87 +4,74 @@ This guide walks you through setting up a basic smelting machine in survival. By
 
 ## What You'll Build
 
-A simple smelting setup with three modules:
-- **Inventory Module** - stores raw ores
-- **Smelting Module** - smelts the ores with fuel
+A simple smelting setup with four modules:
+- **Inventory Module** - stores raw ores (input)
+- **Inventory Module** - stores fuel
+- **Smelting Module** - smelts the ores
 - **Inventory Module** - collects the smelted output
 
-## Step 1: Get the Machine Framework
+## Step 1: Craft the Machine Framework
 
-Craft a Machine Framework block. This is the core block of the mod - a 3x3 grid where you place modules to build custom machines.
+Craft a Machine Framework block. This is the core block of the mod where you place modules to build custom machines.
 
 ## Step 2: Place the Machine Framework
 
-Place the Machine Framework block on the ground. Right-click to open the interface. You'll see a 27-slot grid (3x3x3).
+Place the Machine Framework block on the ground. Right-click to open the interface. You'll see a 27-slot grid shaped like a chest inventory (9 columns across, 3 rows down).
 
-## Step 3: Craft the Modules You Need
+## Step 3: Place the Modules
 
-For this setup, you'll need:
-- **2x Inventory Modules** - for storing items
+Interact with the machine to place modules in the grid slots. For this setup, you'll need:
+- **3x Inventory Modules** - for storing items and fuel
 - **1x Smelting Module** - for smelting
 
-Craft these using the mod's recipes.
-
-## Step 4: Arrange the Modules
-
-Place the modules in the 3x3 grid. Here's a simple layout:
+Place them in the grid. A simple layout could look like this:
 
 ```
-[Empty] [Inventory] [Empty]
-[Empty] [Smelting]  [Inventory]
-[Empty] [Empty]     [Empty]
+[Inventory] [Smelting] [Inventory]
+   (input)    (process)  (output)
 ```
 
-- Top center: Inventory Module (holds raw ores)
-- Center: Smelting Module (does the smelting)
-- Right center: Inventory Module (collects smelted items)
+Put the third Inventory Module somewhere adjacent to the Smelting Module for fuel.
 
-The Smelting Module needs to be adjacent to the Inventory modules for them to work together.
+## Step 4: Configure the Smelting Module
 
-## Step 5: Configure Direction Buttons
+Right-click on the Smelting Module to configure it. You'll see direction buttons that let you tell the module where to get its input, fuel, and where to send its output.
 
-Click on the Smelting Module to open its overlay. You'll see direction buttons (U/D/L/R) around it.
+- Set one direction to **INPUT** pointing at the Inventory Module that holds raw ores
+- Set another direction to **FUEL** pointing at the Inventory Module that holds fuel
+- Set the third direction to **OUTPUT** pointing at the Inventory Module that will collect smelted items
 
-- Click the **Up (U)** button until it shows **INPUT** - this tells the smelting module to pull ores from the Inventory Module above it
-- Click the **Right (R)** button until it shows **OUTPUT** - this tells the smelting module to send smelted items to the Inventory Module on the right
+Each direction button cycles through modes when you right-click: DISABLED, INPUT, FUEL, OUTPUT.
 
-The buttons cycle through modes: DISABLED -> INPUT -> FUEL -> OUTPUT. Keep clicking until you see the mode you want.
+## Step 5: Load Items and Fuel
 
-## Step 6: Add Fuel
+- Open the input Inventory Module and place raw ores (like iron ore) in it
+- Open the fuel Inventory Module and place coal or other fuel in it
+- The output Inventory Module should be empty to collect results
 
-The Smelting Module needs fuel. You have two options:
+## Step 6: Run the Machine
 
-**Option A:** Use the FUEL mode. Click a direction button (if you have a third Inventory Module adjacent) and set it to FUEL. Place coal or other fuel in that inventory.
-
-**Option B:** If your setup has a fuel slot built in, just place fuel directly.
-
-## Step 7: Load Items and Run
-
-- Open the top Inventory Module and place raw ores (like iron ore) in it
-- Make sure you have fuel loaded
-- The Smelting Module will automatically start processing
-
-You should see a progress bar on the Smelting Module showing the smelting progress. When complete, smelted items will appear in the output Inventory Module.
+Once everything is configured and loaded, the Smelting Module will automatically start processing. You should see a progress bar showing the smelting progress. When complete, smelted items will appear in the output Inventory Module.
 
 ## Understanding the Basics
 
 ### How Modules Communicate
 
-Modules don't work alone - they need to know which adjacent slots to use. The direction buttons (U/D/L/R) tell each module:
-- **INPUT** - pull items from this direction
-- **OUTPUT** - send items to this direction
-- **FUEL** - pull fuel from this direction
-- **DISABLED** - ignore this direction
+Modules need to know which slots to use for their work. Right-clicking a processing module lets you configure direction buttons:
+- **INPUT** - pull items from this slot
+- **OUTPUT** - send items to this slot
+- **FUEL** - pull fuel from this slot
+- **DISABLED** - ignore this slot
 
 ### The 27-Slot Grid
 
-The Machine Framework has 27 slots arranged in a 3D grid. Modules can only communicate with adjacent slots (up, down, left, right). Plan your layout so processing modules are surrounded by the inventory or IO modules they need.
+The Machine Framework has 27 slots arranged like a chest inventory (9x3). You can place any module in any slot and arrange them however you want. The key is configuring each module to point to the right slots for its input, output, and fuel.
 
 ### IO Modules for External Connection
 
 To connect your machine to external chests or hoppers, use **IO Modules**. They transfer items between the machine's internal inventory and the outside world.
 
-Place an IO Module adjacent to an Inventory Module, then configure its face direction to point at the external chest.
+Place an IO Module in the grid next to an Inventory Module, then configure it to point at the external chest.
 
 ## Next Steps
 
@@ -97,7 +84,7 @@ Once you're comfortable with this basic setup, try:
 
 ## Tips
 
-- Start simple. A single processing module with two inventory modules is enough to learn the basics.
+- Start simple. A single processing module with inventory modules for input, output, and fuel is enough to learn the basics.
 - Use the blueprint system to save configurations you like.
 - The Public/Private toggle prevents other players from modifying your machine on multiplayer.
-- If something isn't working, check that your direction buttons are set correctly and modules are adjacent.
+- If something isn't working, check that your module directions are set correctly and point to the right slots.
