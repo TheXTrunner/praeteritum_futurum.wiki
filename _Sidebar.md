@@ -2,8 +2,9 @@
 
 - [[Home]]
 - [[Getting-Started]]
-- [[Quick-Start]]
+- [[First-Machine]]
 - [[Modules]]
+- [[Redstone]]
 - [[Exploration]]
 - [[FAQ]]
 

@@ -25,15 +25,17 @@ Right-click the Machine Framework with the **Yool wrench** to place modules in t
 
 ### How do I configure modules?
 
-Left-click a module in the machine UI to open its configuration. Use the direction buttons to point at adjacent inventory slots for input, output, and fuel. Left-click cycles forward; shift-click cycles backward.
+Left-click a module in the machine UI to open its configuration. Use the direction buttons to point at adjacent inventory slots for input, output, and other module-specific modes. Left-click cycles forward; shift-click cycles backward.
 
 ### What are the direction buttons?
 
-Each direction button (U/D/L/R) cycles through modes: DISABLED, INPUT, FUEL, OUTPUT. They tell the module which adjacent slots to use for its work.
+Each direction button (U/D/L/R) cycles through modes supported by that module, such as DISABLED, INPUT, OUTPUT, or a module-specific mode like FUEL. They tell the module which adjacent slots to use for its work.
 
 ### How do blueprints work?
 
-Place a configured module in a crafting grid to create a blueprint. Use the blueprint to copy the configuration to another machine. Place a configured module or blueprint alone in any crafting grid to reset it.
+Blueprints are crafted from paper and refined scrap. Shift-right-click a machine to copy its configuration, then right-click an empty machine you can modify to paste it. In Survival, pasting consumes the required clean modules and every component item stored inside copied Redstone Modules. Hold Shift while hovering over the Blueprint in your inventory to see missing materials. Creative pasting is free. Circuit layouts and durable settings are copied, but active pulses and pending timing transitions are cleared.
+
+Place a configured module or Blueprint alone in any crafting grid to clear its saved data. Cleaning a Redstone Module returns its components to your inventory and drops any overflow nearby.
 
 ### What is the Public/Private toggle?
 
@@ -41,7 +43,11 @@ The Public/Private toggle prevents other players from using or modifying your ma
 
 ### How do IO modules work?
 
-IO modules connect your machine to external chests and hoppers. Place an IO module next to an inventory module, then configure its faces to point at the external block. Items transfer automatically at the configured tick rate.
+I/O Modules connect your machine to external chests and hoppers. Place an I/O Module next to an Inventory Module, then configure its faces to point at the external block. Items transfer automatically at the configured tick rate. The same face settings control redstone: INPUT reads world power, OUTPUT exposes the machine's circuit output as weak power, OPEN does both, and DISABLED does neither. See [[Redstone]] for the shared input bus and circuit details.
+
+### How do I use the Redstone Module?
+
+Place redstone components in its 9-by-6 grid, then turn on Config Mode to configure them without moving the items. The [Redstone guide](Redstone) explains controls, component timing, module control, I/O behavior, and known limits.
 
 ## Modules
 
@@ -51,11 +57,11 @@ See [[Modules]] for a complete list of all processing, logistics, and special mo
 
 ### Can I create custom modules?
 
-Yes! The mod has a public API for third-party modders. See the [[Module-API-Guide]] for instructions.
+Yes. The mod has a public API for third-party modders. See the [Module API Guide](https://github.com/TheXTrunner/praeteritum_futurum/blob/main/docs/MODULE-API-GUIDE.md) for instructions.
 
 ### What modules are planned?
 
-Check the [[Module-Roadmap]] for upcoming modules and future features.
+Check the [Module Roadmap](https://github.com/TheXTrunner/praeteritum_futurum/blob/main/docs/MODULE-IDEAS.md) for upcoming modules and future features.
 
 ## Exploration
 
