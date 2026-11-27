@@ -2,10 +2,10 @@
 
 - [[Home]]
 - [[Getting-Started]]
+- [[Exploration]]
 - [[First-Machine]]
 - [[Modules]]
 - [[Redstone]]
-- [[Exploration]]
 - [[FAQ]]
 
 ## Links
