@@ -5,10 +5,12 @@
 - [[Exploration]]
 - [[First-Machine]]
 - [[Modules]]
+- [[Block-Manipulator]]
 - [[Redstone]]
 - [[FAQ]]
 
-## Links
+## External Links
+
 - [GitHub Repository](https://github.com/TheXTrunner/praeteritum_futurum)
 - [CurseForge](https://www.curseforge.com/minecraft/mc-mods/praeteritum-futurum)
 - [Modrinth](https://modrinth.com/mod/praeteritum-futurum)

@@ -1,18 +1,29 @@
 # Redstone Module
 
-The Redstone Module lets you build vanilla-inspired circuits inside a 9-by-6 grid. Use it for clocks, logic, signal routing, and controlling compatible modules in the same machine. The grid works with Minecraft redstone signals, but it does not model every vanilla behavior.
+Build vanilla-inspired circuits in the Redstone Module's 9-by-6 grid. Use them for clocks, logic, signal routing, and controlling compatible modules in the same machine. The grid uses Minecraft redstone signals but does not reproduce every vanilla behavior.
 
-For hands-on checks and issue reporting, see the [Redstone Playtest Guide](https://github.com/TheXTrunner/praeteritum_futurum/blob/main/docs/REDSTONE-TESTS.md). For module setup and machine controls, see [[Modules]].
+For module setup and machine controls, see [[Modules]].
+
+![A Redstone Module circuit controlling a machine](images/redstone-module.gif)
 
 ## The Circuit Grid
 
-- The grid has 9 columns and 6 rows, for 54 component slots.
-- Place redstone items into the grid with Config Mode off. The item stays in its slot while you configure it.
-- With Config Mode on, clicks configure components instead of moving items. Turn it off again for normal inventory actions.
-- Tooltips show signal strength, inputs, outputs, facing, attachment, or timing where relevant.
-- Adjacent Redstone Modules in the same machine share a metaphorical wall. Signals cross at matching row or column positions, and the modules settle together as one circuit.
+The grid has 54 component slots: 9 columns by 6 rows. Place redstone items with Config Mode off. To configure a component without moving it, use either method:
 
-## Config Mode Controls
+- Hold the rebindable **Configure Redstone Component** key (Left Alt by default) while clicking the component.
+- Click the status-light button in the upper-right corner of the title row to turn on persistent Config Mode. While it is on, grid clicks configure components instead of moving them. Hover over the light to see its state and key hint.
+
+![Config Mode toggle in the upper-right corner of the Redstone Module title row](images/redstone-config-toggle.png)
+
+Tooltips show signal strength, inputs, outputs, facing, attachment, or timing where relevant.
+
+When two Redstone Modules are next to each other in the machine grid, signals cross their shared edge only at matching row or column positions. Signal strength follows vanilla weak and strong power rules: weak power can reach repeaters and comparators across the edge, while dust needs strong power.
+
+![The Redstone Module's 9-by-6 circuit grid](images/redstone-grid.png)
+
+## Component Configuration Controls
+
+Use the configure key or turn on Config Mode to use these component actions. The held key only captures clicks that configure a component; other clicks still manage items normally.
 
 | Component | Left-click | Right-click |
 |---|---|---|
@@ -22,6 +33,7 @@ For hands-on checks and issue reporting, see the [Redstone Playtest Guide](https
 | Torch | No action | Cycle through nearby supports and standing mode |
 | Button | Press | Cycle attachment direction |
 | Observer | No action | Rotate watched direction |
+| Block Detector | Set target to the held block item; with an empty cursor, clear target | Switch sensing side when two I/O Modules are adjacent |
 | Signal Source | Open or update its strength editor | No action |
 
 The Signal Source editor has a slider and `-` and `+` buttons for choosing an exact strength from 0 to 15. New Signal Sources start at 0, so they do not power the circuit until changed.
@@ -37,7 +49,10 @@ The Signal Source editor has a slider and `-` and `+` buttons for choosing an ex
 - **Observer:** Watches the adjacent slot in its selected direction. A watched change produces a delayed pulse lasting two game ticks. The grid compares a simplified slot state rather than every vanilla block update.
 - **Redstone Block:** A constant strength-15 source.
 - **Scrap Block wall:** Acts as the grid's abstract wall cell. A powered wall can pass strong power to adjacent dust, but it does not represent every vanilla block's conductivity.
+- **Block Detector (experimental):** Checks for a selected block through an adjacent I/O Module's `INPUT` or `OPEN` face. Its signal enters the inner circuit, not the outer edge. At a corner with two adjacent I/O Modules, it stays inactive until you choose which one to sense; see the setup below.
 - **Signal Source:** A custom analog source that emits the chosen strength from 0 to 15.
+
+For a corner Block Detector with two adjacent I/O Modules, configure the detector to choose which I/O face to sense. Set that face to `INPUT` and the other to `OUTPUT`, then connect the detector through the circuit to the output edge. Place a repeater or comparator at that edge facing the output I/O Module; a border wire alone does not send a signal through the I/O Module. The detector's tooltip shows its selected sensing side. An `OPEN` face can still participate in feedback. Weak outside dust is ignored at the Redstone Module port, while a repeater or comparator aimed into the face deliberately carries its signal to the matching circuit edge.
 
 ## I/O Module and World Redstone
 
@@ -48,44 +63,62 @@ The I/O Module's face settings govern world redstone exchange as well as item tr
 - **OPEN** reads and emits on the same face.
 - **DISABLED** does neither.
 
-The strongest signal from all enabled `INPUT` and `OPEN` faces becomes one shared input bus supplied to all four edges of the circuit grid. The basic I/O Module does not map each world face to a particular grid edge. A future upgraded I/O Module may offer that mapping.
+Each Redstone Module reads world signals only from I/O Modules directly beside it in the machine grid. The I/O Module passes strong or direct signals from its `INPUT` and `OPEN` faces along the circuit edge beside it: above to top, below to bottom, left to left, and right to right. These signals can power dust and components across that edge.
 
-For output, the machine uses the strongest aggregate signal from the Redstone Modules and exposes it on each face set to `OUTPUT` or `OPEN`. The machine provides weak redstone power, not direct strong power into the neighboring block.
+- Directional sources, such as repeaters and comparators, must point into the I/O face. Comparator strength is preserved.
+- A powered button or lever attached to the machine's I/O face powers that port at full strength.
+- Weak redstone dust outside the machine is ignored. This prevents a circuit output from feeding itself through an `OPEN` face.
+- An I/O Module must be directly beside a Redstone Module to provide input to its circuit.
 
-`OPEN` is deliberately bidirectional. If you connect a machine's output back to an enabled input through world wiring, its signal can return to the circuit. That may be useful for feedback designs; use `INPUT` or `OUTPUT`, or add a repeater, when you want a one-way connection.
+A Redstone Module sends output only from the strong signal at the circuit edge beside its directly adjacent I/O Module. A border wire can light inside the circuit, but it does not power the outside by itself. To send a signal out, place a repeater or comparator at that edge facing the I/O Module. Repeaters send full strength; comparators preserve analog strength. I/O faces set to `OUTPUT` or `OPEN` can expose this deliberate boundary signal as weak power. The machine does not provide direct strong power to the neighboring block.
+
+If multiple Redstone Modules touch the same I/O Module, their matching edge outputs combine using the strongest value. An output-enabled face does not emit when it receives a strong signal equal to or greater than its circuit output; this prevents feedback. Other output-enabled faces can still emit if they are not receiving strong input. Use `INPUT` when a face must never emit, or `OUTPUT` when it must never read a world signal.
 
 ## Redstone Control for Modules
 
-The redstone button in a supported module's configuration overlay controls whether its normal module tick runs:
+![Redstone control button in a module's configuration overlay](images/redstone-control.png)
 
-- **IGNORE:** Always run. This is the default.
+The redstone button in a supported module's configuration overlay sets when it can work:
+
+- **IGNORE:** Run normally without checking redstone. This is the default.
 - **HIGH:** Run when the strongest eligible signal is above zero.
 - **LOW:** Run when the strongest eligible signal is zero.
-- **PULSE:** On the Ejection Module only, queue one ejection pass when the signal changes from off to on. Holding the signal on does not repeat the pulse.
+- **PULSE:** An off-to-on signal edge triggers or queues one module-specific work pass. Holding the signal high does not trigger another pass; queueing and retry behavior depend on the module.
 
-Regular processing modules support `IGNORE`, `HIGH`, and `LOW`, except the Jukebox. The Ejection Module supports all four options. A paused processing module keeps its items and progress; separate I/O transfers may continue.
+Available modes depend on the module. A paused processing module keeps its items and progress. Separate I/O transfers may continue.
 
-Control signals combine world input from I/O faces set to `INPUT` or `OPEN` with the facing edge signal from any immediately adjacent Redstone Module. A Redstone Module is not required for simple world-signal control. The basic Filter, I/O, Inventory, Redstone, and Jukebox modules do not have this control button.
+The control signal is the strongest of the world inputs from I/O faces set to `INPUT` or `OPEN` and the output from any immediately adjacent Redstone Module. You do not need a Redstone Module to control a module with a world signal. Only modules that support redstone control show this button.
+
+Some modules let you choose which adjacent signals to use. Right-click the badge beside an eligible I/O or Redstone Module to include or ignore that source. This affects redstone control only; it does not change the module's operational route. By default, eligible sources contribute to the signal.
+
+![Red badge used to include or ignore an adjacent redstone source](images/red-badge.png)
+
+The red badge shows whether a neighboring module contributes a control signal. Route markers are separate and show module-defined operational connections; see [[Modules]] for examples.
 
 ## Blueprints and Saved Data
 
-Blueprints can copy Redstone Module grids, component positions, and durable settings. Applying a Blueprint in Survival consumes the required clean module items and the exact component items stored in the copied Redstone Module grids. Hold Shift over a Blueprint in your inventory to see missing materials. Creative pasting is free. Active pulses and pending timing transitions are cleared when the Blueprint is applied. See [[Modules]] for the full Blueprint workflow.
+Blueprints copy Redstone Module grids, component positions, and saved settings. In Survival, applying one consumes the required clean modules and the exact component items stored in the copied grids; Creative pasting is free. Hold Shift over a Blueprint in your inventory to see missing materials. Active pulses and pending timing transitions are cleared when the Blueprint is applied. See [[Modules]] for the full Blueprint instructions.
 
-The Data Cleaning recipe removes saved custom data. When cleaning a Redstone Module, its embedded components return to your inventory; any items that do not fit are dropped nearby. Cleaning a Blueprint removes its saved circuit data.
+![Blueprint containing a saved Redstone Module circuit](images/blueprint.png)
+
+The Data Cleaning recipe removes saved data. When you clean a Redstone Module, its components return to your inventory and any overflow drops nearby. Cleaning a Blueprint removes its saved circuit data.
 
 ## Known Limits
 
-- The grid is two-dimensional. It has no vertical or stair-step dust paths.
-- `WALL` is one abstract component, not a complete simulation of every block's power behavior.
-- Wire shape selection is automatic; the vanilla manual dot/cross toggle is not implemented.
-- Timed components use Minecraft's scheduled block tick system, but the grid does not reproduce every vanilla update-order detail.
-- Shared module boundaries settle in a bounded number of rounds. Torch burnout recovery is also a simplified model.
-- Custom redstone components cannot currently be registered by other mods. The circuit implementation is internal.
-- Multiplayer synchronization between two clients has not yet been verified. Please report your results or problems on the [GitHub Issues page](https://github.com/TheXTrunner/praeteritum_futurum/issues).
+- The grid is two-dimensional, with no vertical or stair-step dust paths.
+- `WALL` is an abstract component, not a complete simulation of how every block conducts power.
+- Wire shapes are selected automatically; the vanilla dot/cross toggle is not available.
+- Timed components use Minecraft's scheduled block tick system, but do not reproduce every vanilla update-order detail.
+- Signal settling across module boundaries and torch burnout recovery are simplified.
+- Other mods cannot currently register custom redstone components; the circuit implementation is internal.
+- Two-client synchronization, module isolation, and private-machine access have been tested on a local development server (checks 13.2, 13.3, and 13.12 in the [redstone test guide](https://github.com/TheXTrunner/praeteritum_futurum/blob/main/docs/REDSTONE-TESTS.md)). These checks are not exhaustive multiplayer coverage.
+
+If the module behaves differently from this guide, report it on [GitHub Issues](https://github.com/TheXTrunner/praeteritum_futurum/issues). Include the component layout, what you expected, what happened, and whether you were playing single-player or multiplayer. Screenshots and steps to reproduce the issue are helpful.
 
 ## References
 
 - [Minecraft Wiki: Redstone dust](https://minecraft.wiki/w/Redstone_dust)
+- [Minecraft Wiki: Redstone mechanics](https://minecraft.wiki/w/Redstone_mechanics)
 - [Minecraft Wiki: Redstone repeater](https://minecraft.wiki/w/Redstone_Repeater)
 - [Minecraft Wiki: Redstone comparator](https://minecraft.wiki/w/Redstone_Comparator)
 - [Minecraft Wiki: Redstone torch](https://minecraft.wiki/w/Redstone_Torch)
